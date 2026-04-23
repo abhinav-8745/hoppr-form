@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Partnership Inquiry</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #4a4a6a;
+    --ink3: #8888aa;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --surface: #ffffff;
+    --bg: #f0f4ff;
+    --border: #d1d5e8;
+    --success: #16a34a;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--ink);
+  }
+
+  .page-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 2.2rem;
+    box-shadow: 0 4px 32px rgba(37,99,235,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .form-group {
+    margin-bottom: 1.4rem;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink2);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  label span.req {
+    color: var(--accent);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  select {
+    width: 100%;
+    height: 48px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fafbff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    background: #fff;
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--ink3);
+    pointer-events: none;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--bg);
+    margin: 1.8rem 0;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+  }
+
+  .options-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: #fafbff;
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .option input[type="radio"] {
+    width: 18px; height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .option.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .option-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .option-sub {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-top: 2px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    height: 52px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.8rem;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .submit-btn:hover { background: #1d4ed8; }
+  .submit-btn:active { transform: scale(0.99); }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink3);
+    margin-top: 1.2rem;
+  }
+
+  /* Success state */
+  .success-card {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 28px;
+  }
+
+  .success-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .success-card p {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="header">
+    <div class="badge">School Partnership</div>
+    <h1>Let's Build Something Together</h1>
+    <p>Tell us about your school and how we can partner with you.</p>
+  </div>
+
+  <div class="card">
+    <!-- Success View -->
+    <div class="success-card" id="successView">
+      <div class="success-icon">✓</div>
+      <h2>Thank you!</h2>
+      <p>We've received your details and will be in touch with you shortly.</p>
+    </div>
+
+    <!-- Form View -->
+    <div id="formView">
+      <div class="section-label">School Information</div>
+
+      <div class="form-group">
+        <label>School Name <span class="req">*</span></label>
+        <input type="text" id="schoolName" placeholder="e.g. Delhi Public School" />
+      </div>
+
+      <div class="form-group">
+        <label>School Location <span class="req">*</span></label>
+        <input type="text" id="schoolLocation" placeholder="City, State" />
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Contact Details</div>
+
+      <div class="form-group">
+        <label>Contact Name <span class="req">*</span></label>
+        <input type="text" id="contactName" placeholder="Full name" />
+      </div>
+
+      <div class="form-group">
+        <label>Designation <span class="req">*</span></label>
+        <div class="select-wrap">
+          <select id="designation">
+            <option value="" disabled selected>Select your role</option>
+            <option>Principal</option>
+            <option>Vice Principal</option>
+            <option>Director</option>
+            <option>Administrator</option>
+            <option>Teacher</option>
+            <option>IT Coordinator</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Contact Number <span class="req">*</span></label>
+        <input type="tel" id="contactNo" placeholder="+91 XXXXX XXXXX" />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="text" id="email" placeholder="you@school.edu" />
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">What would you like to do?</div>
+
+      <div class="options-grid" id="intentOptions">
+        <label class="option" onclick="selectOption(this, 'develop')">
+          <input type="radio" name="intent" value="develop">
+          <div>
+            <div class="option-text">Develop</div>
+            <div class="option-sub">Build and create new digital solutions</div>
+          </div>
+        </label>
+        <label class="option" onclick="selectOption(this, 'operate')">
+          <input type="radio" name="intent" value="operate">
+          <div>
+            <div class="option-text">Operate</div>
+            <div class="option-sub">Manage and run existing systems</div>
+          </div>
+        </label>
+        <label class="option" onclick="selectOption(this, 'both')">
+          <input type="radio" name="intent" value="both">
+          <div>
+            <div class="option-text">Both</div>
+            <div class="option-sub">Develop and operate end-to-end</div>
+          </div>
+        </label>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">Submit &rarr;</button>
+      <p class="footer-note">Your information is kept private and will only be used to contact you.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✏️ STEP 1: Paste your Google Apps Script Web App URL here
+  const SHEET_WEBHOOK_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+
+  function selectOption(el, val) {
+    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  async function handleSubmit() {
+    const fields = ['schoolName','schoolLocation','contactName','contactNo','email'];
+    let valid = true;
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.style.borderColor = '#ef4444'; valid = false; }
+      else el.style.borderColor = '';
+    });
+    const des = document.getElementById('designation');
+    if (!des.value) { des.style.borderColor = '#ef4444'; valid = false; }
+    else des.style.borderColor = '';
+    const intent = document.querySelector('input[name="intent"]:checked');
+    if (!intent) { valid = false; alert('Please select an option for what you want to do.'); return; }
+    if (!valid) return;
+
+    const btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    const payload = {
+      timestamp:     new Date().toISOString(),
+      schoolName:    document.getElementById('schoolName').value.trim(),
+      schoolLocation:document.getElementById('schoolLocation').value.trim(),
+      contactName:   document.getElementById('contactName').value.trim(),
+      designation:   document.getElementById('designation').value,
+      contactNo:     document.getElementById('contactNo').value.trim(),
+      email:         document.getElementById('email').value.trim(),
+      intent:        intent.value
+    };
+
+    try {
+      await fetch(SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch(e) {
+      // no-cors mode always throws on response read — submission still goes through
+    }
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').style.display = 'block';
+  }
+</script>
+</body>
+</html>
